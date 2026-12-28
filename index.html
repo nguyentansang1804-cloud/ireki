@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ireki Cheats | Official Bio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            height: 100%;
+            overflow: hidden;
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* Màn hình chờ để kích hoạt nhạc */
+        #overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.92);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            cursor: pointer;
+            transition: opacity 0.6s ease;
+        }
+
+        #overlay span {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: #ff2a2a;
+            text-shadow: 0 0 12px rgba(255, 42, 42, 0.8);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Video nền động */
+        #bg-video {
+            position: fixed;
+            right: 0;
+            bottom: 0;
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            filter: brightness(0.55);
+        }
+
+        /* Khung chứa nội dung Bio */
+        .container {
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .bio-card {
+            background: rgba(15, 0, 0, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 42, 42, 0.4);
+            border-radius: 20px;
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.25);
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #ff2a2a;
+            box-shadow: 0 0 20px rgba(255, 42, 42, 0.7);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 1.7rem;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 10px rgba(255, 42, 42, 0.8);
+        }
+
+        p.bio-desc {
+            font-size: 0.92rem;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+        }
+
+        /* Danh sách nút liên kết */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .link-btn {
+            text-decoration: none;
+            color: #fff;
+            background: rgba(255, 42, 42, 0.15);
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 42, 42, 0.35);
+        }
+
+        .link-btn:hover {
+            background: rgba(255, 42, 42, 0.5);
+            box-shadow: 0 0 15px rgba(255, 42, 42, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Nút bật/tắt nhạc góc màn hình */
+        #music-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 42, 42, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 42, 42, 0.4);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            z-index: 50;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Màn hình chờ -->
+    <div id="overlay" onclick="startExperience()">
+        <span>[ Chạm vào màn hình để mở ]</span>
+    </div>
+
+    <!-- Nút điều khiển âm thanh -->
+    <button id="music-toggle" onclick="toggleMusic()">🔊 Đang phát</button>
+
+    <!-- Nhạc nền -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Ảnh nền động (Video) -->
+    <video id="bg-video" loop muted playsinline>
+        <source src="bg.mp4" type="video/mp4">
+    </video>
+
+    <!-- Thẻ Bio chính -->
+    <div class="container">
+        <div class="bio-card">
+            <img src="avatar.jpg" alt="Ireki Cheats" class="avatar">
+            <h1>Ireki Cheats</h1>
+            <p class="bio-desc">Welcome to my official profile ⚡</p>
+            
+            <div class="links">
+                <a href="https://t.me" target="_blank" class="link-btn">Telegram</a>
+                <a href="https://zalo.me" target="_blank" class="link-btn">Zalo</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        const video = document.getElementById('bg-video');
+        const overlay = document.getElementById('overlay');
+        const toggleBtn = document.getElementById('music-toggle');
+
+        function startExperience() {
+            overlay.style.opacity = '0';
+            setTimeout(() => overlay.style.display = 'none', 600);
+            audio.volume = 0.5;
+            audio.play();
+            video.play();
+        }
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                toggleBtn.innerText = '🔊 Đang phát';
+            } else {
+                audio.pause();
+                toggleBtn.innerText = '🔇 Đã tắt';
+            }
+        }
+    </script>
+</body>
+</html>
