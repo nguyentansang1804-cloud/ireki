@@ -4,19 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Ireki Cheats | Official Bio</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="https://cloudflare.com">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-        body, html {
-            min-height: 100%;
-            background: radial-gradient(circle at 50% 20%, #2a0000 0%, #070000 70%, #000000 100%);
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
             color: #fff;
             font-family: 'Poppins', sans-serif;
-            overflow-x: hidden;
             user-select: none;
         }
 
@@ -24,9 +22,8 @@
         #overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.95);
+            background: rgba(0, 0, 0, 0.94);
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
             z-index: 100;
@@ -39,59 +36,62 @@
             font-size: 1.05rem;
             letter-spacing: 3px;
             color: #ff2a2a;
-            text-shadow: 0 0 15px #ff0000, 0 0 30px #ff2a2a;
+            text-shadow: 0 0 15px #ff0000;
             animation: pulse 1.5s infinite;
         }
 
         @keyframes pulse {
-            0%, 100% { opacity: 0.45; transform: scale(0.98); }
-            50% { opacity: 1; transform: scale(1.02); }
+            0%, 100% { opacity: 0.45; }
+            50% { opacity: 1; }
         }
 
-        /* Video nền động toàn màn hình */
+        /* Video nền phủ kín 100% toàn màn hình từ trên xuống dưới */
         #bg-video {
             position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             object-fit: cover;
-            z-index: -3;
-            filter: brightness(0.7) contrast(1.1);
+            object-position: center center;
+            z-index: 1;
+            filter: brightness(0.75) contrast(1.08);
             pointer-events: none;
         }
 
-        /* Lớp phủ tối viền để chữ và nút luôn sắc nét */
+        /* Lớp phủ tối nhẹ để nổi chữ */
         .vignette {
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.8) 100%);
-            z-index: -2;
+            background: radial-gradient(circle, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 2;
             pointer-events: none;
         }
 
-        /* Canvas hạt lửa bay 60FPS */
+        /* Hạt lửa đỏ */
         #particles {
             position: fixed;
             inset: 0;
-            z-index: -1;
+            z-index: 3;
             pointer-events: none;
         }
 
-        /* Bố cục nổi trực tiếp không khung hộp */
+        /* Khung nội dung căn giữa màn hình */
         .wrapper {
-            width: 100%;
-            max-width: 440px;
-            margin: 0 auto;
-            padding: 55px 18px 45px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
             position: relative;
             z-index: 10;
+            width: 100%;
+            height: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
         }
 
-        /* Avatar phát sáng & lơ lửng */
         .avatar-box {
             position: relative;
             margin-bottom: 14px;
@@ -104,12 +104,12 @@
         }
 
         .avatar {
-            width: 112px;
-            height: 112px;
+            width: 110px;
+            height: 110px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid #ff2a2a;
-            box-shadow: 0 0 28px rgba(255, 42, 42, 0.9);
+            box-shadow: 0 0 25px rgba(255, 42, 42, 0.9);
         }
 
         .verified {
@@ -117,35 +117,32 @@
             bottom: 4px;
             right: 4px;
             background: #ff2a2a;
-            color: #fff;
             width: 26px;
             height: 26px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.75rem;
             border: 2px solid #000;
-            box-shadow: 0 0 12px #ff2a2a;
+            box-shadow: 0 0 10px #ff2a2a;
         }
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.7rem;
+            font-size: 1.65rem;
             font-weight: 900;
             letter-spacing: 2px;
             text-shadow: 0 2px 10px #000, 0 0 18px #ff2a2a;
             margin-bottom: 6px;
         }
 
-        /* Chữ gõ tự động */
         .typewriter {
             font-size: 0.9rem;
             font-weight: 500;
             color: #f2f2f2;
             text-shadow: 0 2px 6px #000;
             min-height: 24px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .cursor {
@@ -160,13 +157,12 @@
             50% { opacity: 0; }
         }
 
-        /* Nút bấm bo tròn 2 đầu giống Beacons + Hiệu ứng quét sáng */
         .links {
             width: 100%;
             display: flex;
             flex-direction: column;
             gap: 14px;
-            margin-bottom: 24px;
+            margin-bottom: 22px;
         }
 
         .link-btn {
@@ -183,14 +179,12 @@
             color: #fff;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.96rem;
-            letter-spacing: 0.4px;
-            box-shadow: 0 4px 20px rgba(255, 26, 26, 0.5);
+            font-size: 0.95rem;
+            box-shadow: 0 4px 20px rgba(255, 26, 26, 0.55);
             border: 1.5px solid rgba(255, 255, 255, 0.35);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.2s ease;
         }
 
-        /* Vệt sáng lướt qua nút */
         .link-btn::after {
             content: '';
             position: absolute;
@@ -208,26 +202,20 @@
             35%, 100% { left: 150%; }
         }
 
-        .link-btn i { font-size: 1.2rem; }
+        .link-btn:active { transform: scale(0.97); }
 
-        .link-btn:hover, .link-btn:active {
-            transform: scale(1.03);
-            box-shadow: 0 0 28px rgba(255, 42, 42, 0.95);
-        }
-
-        /* Khung trình phát nhạc kính mờ gọn nhẹ */
+        /* Thanh phát nhạc */
         .music-bar {
             width: 100%;
-            background: rgba(15, 0, 0, 0.6);
+            background: rgba(15, 0, 0, 0.65);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 42, 42, 0.4);
+            border: 1px solid rgba(255, 42, 42, 0.45);
             border-radius: 50px;
-            padding: 10px 18px;
+            padding: 10px 16px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
         }
 
         .song-meta {
@@ -277,10 +265,7 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 0 10px rgba(255, 42, 42, 0.7);
-            transition: transform 0.2s;
         }
-
-        #audio-btn:active { transform: scale(0.9); }
     </style>
 </head>
 <body>
@@ -302,7 +287,9 @@
     <div class="wrapper">
         <div class="avatar-box">
             <img src="avatar.jpg" alt="Ireki Cheats" class="avatar">
-            <div class="verified"><i class="fa-solid fa-check"></i></div>
+            <div class="verified">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </div>
         </div>
 
         <h1>IREKI CHEATS ⚡</h1>
@@ -313,10 +300,12 @@
 
         <div class="links">
             <a href="https://t.me" target="_blank" rel="noopener" class="link-btn">
-                <i class="fa-brands fa-telegram"></i> Telegram (@irekicheats)
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+                Telegram (@irekicheats)
             </a>
             <a href="https://zalo.me" target="_blank" rel="noopener" class="link-btn">
-                <i class="fa-solid fa-comment-dots"></i> Zalo Hỗ Trợ (0913.368.690)
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                Zalo Hỗ Trợ (0913.368.690)
             </a>
         </div>
 
@@ -329,7 +318,8 @@
                 </div>
             </div>
             <button id="audio-btn" onclick="toggleMusic()" aria-label="Bật tắt nhạc">
-                <i class="fa-solid fa-pause" id="audio-icon"></i>
+                <svg id="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+                <svg id="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="#fff" style="display:none;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
             </button>
         </div>
     </div>
@@ -338,7 +328,8 @@
         const audio = document.getElementById('bg-music');
         const video = document.getElementById('bg-video');
         const overlay = document.getElementById('overlay');
-        const audioIcon = document.getElementById('audio-icon');
+        const iconPause = document.getElementById('icon-pause');
+        const iconPlay = document.getElementById('icon-play');
         const musicBar = document.getElementById('music-bar');
 
         function startBio() {
@@ -352,16 +343,17 @@
         function toggleMusic() {
             if (audio.paused) {
                 audio.play();
-                audioIcon.className = 'fa-solid fa-pause';
+                iconPause.style.display = 'block';
+                iconPlay.style.display = 'none';
                 musicBar.classList.remove('paused');
             } else {
                 audio.pause();
-                audioIcon.className = 'fa-solid fa-play';
+                iconPause.style.display = 'none';
+                iconPlay.style.display = 'block';
                 musicBar.classList.add('paused');
             }
         }
 
-        // Hiệu ứng gõ chữ
         const phrases = [
             "Tổng hợp link tải & hỗ trợ chính thức",
             "Uy tín - An toàn - Cập nhật liên tục",
@@ -380,7 +372,6 @@
         }
         typeLoop();
 
-        // Hiệu ứng hạt lửa đỏ 60FPS
         const canvas = document.getElementById('particles');
         const ctx = canvas.getContext('2d');
         let w = canvas.width = window.innerWidth;
